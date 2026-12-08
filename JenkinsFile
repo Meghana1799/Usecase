@@ -1,1 +1,39 @@
+pipeline {
+    agent any
+    tools {
+        maven "mymaven"
+    }
+
+    stages {
+        stage('cleanWS') {
+            steps {
+               cleanWs()
+            }
+        }
+        
+        stage ("code checkout") {
+            steps {
+                git branch: 'main', url: 'https://github.com/Meghana1799/Usecase.git'
+            }
+        }
+        
+        stage ("Maven build") {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        
+        stage ("Unit test") {
+            steps {
+                sh 'mvn test '
+            }
+        }
+        
+        stage("Docker build") {
+            steps {
+                sh 'docker build -t java-app .'
+            }
+        }
+    }
+}
 
